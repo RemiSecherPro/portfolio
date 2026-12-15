@@ -1,0 +1,731 @@
+
+
+/*=========================================
+ PORTFOLIO - MAIN STYLESHEET
+=========================================*/
+
+/* INSTRUCTIONS
+
+ FILE STRUCTURE
+
+ 1. DESIGN TOKENS
+    Global colors, typography, dimensions,
+    spacing and transition variables.
+
+ 2. RESET & BASE
+    CSS reset and general HTML element styles
+    (body, links, images, etc.).
+
+ 3. GLOBAL COMPONENTS
+    Reusable elements shared across multiple pages:
+    navigation, buttons, section headings, links and footer.
+
+ 4. HOME PAGE
+    Homepage-specific sections:
+    Hero, featured projects and About section.
+
+ 5. PAGE ANCHORS
+    Anchor navigation and scroll offsets
+    for the fixed header.
+
+ 6. RESPONSIVE DESIGN
+    Layout adaptations for tablets and mobile devices.
+
+ FUTURE DEVELOPMENT
+
+ - Add reusable elements to GLOBAL COMPONENTS.
+ - Add homepage-specific sections to HOME PAGE.
+ - Create dedicated sections for additional pages
+   as the website expands.
+ - Keep all responsive rules grouped together
+   in RESPONSIVE DESIGN.
+ - Avoid duplicate rules and prioritize the use
+   of variables defined in DESIGN TOKENS.
+
+=========================================
+*/
+
+/* =========================================
+   1. DESIGN TOKENS
+   Global colors, dimensions and transitions
+========================================= */
+
+:root {
+    /* Colors */
+    --color-bg: #111111;
+    --color-bg-light: #1c1c1c;
+    --color-red: #D94343;
+    --color-pink: #F2B8B8;
+    --color-text: #EAE6E1;
+    --color-muted: #999999;
+
+    /* Typography */
+    --font-main: Arial, Helvetica, sans-serif;
+
+    /* Layout */
+    --content-width: 1400px;
+    --page-gutter: 7%;
+
+    /* Spacing */
+    --spacing-xs: 10px;
+    --spacing-sm: 20px;
+    --spacing-md: 30px;
+    --spacing-lg: 50px;
+    --spacing-xl: 80px;
+    --spacing-section: 120px;
+
+    /* Borders */
+    --border-color: #292929;
+    --border-subtle: rgba(255, 255, 255, 0.06);
+
+    /* Effects */
+    --transition-fast: 0.3s ease;
+    --transition-medium: 0.5s ease;
+}
+
+
+/* =========================================
+   2. RESET & BASE
+   Global HTML elements
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-main);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   3. GLOBAL COMPONENTS
+   Components shared across multiple pages
+========================================= */
+
+/* --- Navigation --- */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 25px var(--page-gutter);
+
+    background: rgba(17, 17, 17, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--color-red);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.main-nav a {
+    color: var(--color-text);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color var(--transition-fast);
+}
+
+.main-nav a:hover {
+    color: var(--color-pink);
+}
+
+
+/* --- Buttons --- */
+
+.button {
+    display: inline-block;
+    padding: 16px 25px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    transition: all var(--transition-fast);
+}
+
+.button-primary {
+    background: var(--color-red);
+    color: white;
+}
+
+.button-primary:hover {
+    background: var(--color-pink);
+    color: var(--color-bg);
+}
+
+.button-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+}
+
+.button-secondary:hover {
+    border-color: var(--color-pink);
+    color: var(--color-pink);
+}
+
+
+/* --- Section headings --- */
+
+.section-eyebrow {
+    color: var(--color-red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: var(--spacing-lg);
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 5vw, 55px);
+    letter-spacing: -2px;
+}
+
+.section-heading h2 span {
+    color: var(--color-pink);
+}
+
+
+/* --- Text links --- */
+
+.text-link {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding-bottom: 8px;
+    transition: color var(--transition-fast);
+}
+
+.text-link:hover {
+    color: var(--color-pink);
+}
+
+
+/* --- Footer --- */
+
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 30px var(--page-gutter);
+    border-top: 1px solid var(--border-color);
+
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--color-muted);
+}
+
+
+/* =========================================
+   4. HOME PAGE
+========================================= */
+
+/* --- Hero section --- */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    background: var(--color-bg);
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.65),
+        rgba(0, 0, 0, 0.80)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: var(--content-width);
+
+    text-align: center;
+}
+
+.hero-eyebrow {
+    color: var(--color-pink);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 10vw, 130px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -5px;
+    text-shadow: 0px 4px 18px rgba(0, 0, 0, 0.75);
+}
+
+.hero h1 span {
+    color: var(--color-red);
+}
+
+.hero-description {
+    max-width: 520px;
+    margin: 30px auto;
+
+    color: var(--color-text);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.hero-footer {
+    position: absolute;
+    z-index: 2;
+    bottom: 35px;
+    left: var(--page-gutter);
+    right: var(--page-gutter);
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--color-muted);
+}
+
+.hero-footer a {
+    transition: color var(--transition-fast);
+}
+
+.hero-footer a:hover {
+    color: var(--color-pink);
+}
+
+
+
+/* --- Featured projects --- */
+
+.featured-section {
+    max-width: var(--content-width);
+    margin: auto;
+    padding: var(--spacing-section) var(--page-gutter);
+}
+
+/* Project grid */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-md);
+}
+
+/* Project cards */
+
+.project-card {
+    display: block;
+}
+
+.project-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--color-bg-light);
+    border: 1px solid var(--border-color);
+}
+
+.project-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-medium);
+}
+
+.project-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 60%,
+        rgba(0, 0, 0, 0.35)
+    );
+    pointer-events: none;
+}
+
+/* Hover effects */
+
+.project-card:hover .project-image img {
+    transform: scale(1.04);
+}
+
+/* Project information */
+
+.project-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--spacing-sm);
+}
+
+.project-info h3 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.project-info p {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.project-info > span {
+    color: var(--color-red);
+    font-size: 24px;
+}
+
+
+/* --- About section --- */
+
+.about-section {
+    background: var(--color-bg-light);
+    padding: var(--spacing-section) var(--page-gutter);
+    border-top: 1px solid var(--border-color);
+}
+
+.about-container {
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+/* Section heading */
+
+.about-heading {
+    margin-bottom: 65px;
+}
+
+.about-heading h2 {
+    font-size: clamp(40px, 7vw, 85px);
+    line-height: 0.95;
+    letter-spacing: -3px;
+}
+
+.about-heading h2 span {
+    color: var(--color-pink);
+}
+
+/* Main content layout */
+
+.about-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 7vw, 100px);
+    align-items: center;
+}
+
+/* Text content */
+
+.about-description {
+    max-width: 550px;
+}
+
+.about-description p {
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+.about-description .about-intro {
+    color: var(--color-text);
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.about-description .text-link {
+    display: inline-block;
+    color: var(--color-pink);
+    margin-top: 15px;
+}
+
+/* Portrait */
+
+.about-portrait {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    justify-self: end;
+}
+
+.about-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+}
+
+
+
+/* --- About portrait --- */
+
+.about-portrait {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    justify-self: end;
+    aspect-ratio: 4 / 5;
+    background: var(--color-bg);
+}
+
+.about-portrait::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    right: -15px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--color-red);
+    z-index: 0;
+}
+
+.about-portrait img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   5. PAGE ANCHORS
+   Scroll offsets for fixed navigation
+========================================= */
+
+#featured,
+#about {
+    scroll-margin-top: 90px;
+}
+
+
+
+/* =========================================
+   6. RESPONSIVE DESIGN
+   Tablet and mobile adaptations
+========================================= */
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+
+    /* About */
+
+    .about-content {
+        gap: 40px;
+    }
+
+    .about-heading {
+        margin-bottom: 50px;
+    }
+
+    .about-portrait {
+        max-width: 400px;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    /* Global layout */
+
+    :root {
+        --page-gutter: 6%;
+        --spacing-section: 80px;
+    }
+
+
+    /* Navigation */
+
+    .site-header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .main-nav {
+        gap: 18px;
+    }
+
+    .main-nav a {
+        font-size: 10px;
+    }
+
+
+    /* Hero */
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .button {
+        width: 100%;
+        max-width: 250px;
+        text-align: center;
+    }
+
+    .hero-footer {
+        font-size: 8px;
+        gap: 15px;
+    }
+
+
+    /* Featured projects */
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* About */
+
+    .about-heading {
+        margin-bottom: 40px;
+    }
+
+    .about-heading h2 {
+        font-size: clamp(36px, 9vw, 55px);
+        letter-spacing: -2px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-description {
+        max-width: 100%;
+    }
+
+    .about-description .about-intro {
+        font-size: 18px;
+    }
+
+    .about-portrait {
+        max-width: 380px;
+        justify-self: center;
+        margin: 0;
+    }
+
+
+    /* Footer */
+
+    .site-footer {
+        padding: 25px var(--page-gutter);
+        gap: 15px;
+        font-size: 8px;
+    }
+
+
+    /* Anchor offsets */
+
+    #featured,
+    #about {
+        scroll-margin-top: 115px;
+    }
+
+}
