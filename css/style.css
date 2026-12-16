@@ -1,5 +1,3 @@
-
-
 /*=========================================
  PORTFOLIO - MAIN STYLESHEET
 =========================================*/
@@ -50,6 +48,8 @@
    Global colors, dimensions and transitions
 ========================================= */
 
+/* #region DESIGN TOKENS */
+
 :root {
     /* Colors */
     --color-bg: #111111;
@@ -83,11 +83,14 @@
     --transition-medium: 0.5s ease;
 }
 
+/* #endregion DESIGN TOKENS */
 
 /* =========================================
    2. RESET & BASE
    Global HTML elements
 ========================================= */
+
+/* #region RESET & BASE */
 
 * {
     margin: 0;
@@ -110,13 +113,14 @@ a {
     text-decoration: none;
 }
 
+/* #endregion RESET & BASE */
 
 /* =========================================
    3. GLOBAL COMPONENTS
    Components shared across multiple pages
 ========================================= */
 
-/* --- Navigation --- */
+/* #region Navigation */
 
 .site-header {
     position: fixed;
@@ -167,8 +171,9 @@ a {
     color: var(--color-pink);
 }
 
+/* #endregion Navigation */
 
-/* --- Buttons --- */
+/* #region Buttons */
 
 .button {
     display: inline-block;
@@ -201,8 +206,9 @@ a {
     color: var(--color-pink);
 }
 
+/* #endregion Buttons */
 
-/* --- Section headings --- */
+/* #region Section headings */
 
 .section-eyebrow {
     color: var(--color-red);
@@ -228,8 +234,9 @@ a {
     color: var(--color-pink);
 }
 
+/* #endregion Section headings */
 
-/* --- Text links --- */
+/* #region Text links */
 
 .text-link {
     display: inline-block;
@@ -245,7 +252,9 @@ a {
 }
 
 
-/* --- Footer --- */
+/* #endregion Text links */
+
+/* #region Footer */
 
 .site-footer {
     display: flex;
@@ -259,12 +268,13 @@ a {
     color: var(--color-muted);
 }
 
+/* #endregion Footer */
 
 /* =========================================
    4. HOME PAGE
 ========================================= */
 
-/* --- Hero section --- */
+/* #region Hero section */
 
 .hero {
     position: relative;
@@ -295,10 +305,8 @@ a {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(
-        rgba(0, 0, 0, 0.65),
-        rgba(0, 0, 0, 0.80)
-    );
+    background: linear-gradient(rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.80));
 }
 
 .hero-content {
@@ -372,9 +380,9 @@ a {
     color: var(--color-pink);
 }
 
+/* #endregion Hero section */
 
-
-/* --- Featured projects --- */
+/* #region Featured projects */
 
 .featured-section {
     max-width: var(--content-width);
@@ -416,10 +424,8 @@ a {
 .project-image-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        transparent 60%,
-        rgba(0, 0, 0, 0.35)
-    );
+    background: linear-gradient(transparent 60%,
+            rgba(0, 0, 0, 0.35));
     pointer-events: none;
 }
 
@@ -448,13 +454,14 @@ a {
     font-size: 12px;
 }
 
-.project-info > span {
+.project-info>span {
     color: var(--color-red);
     font-size: 24px;
 }
 
+/* #endregion Featured projects */
 
-/* --- About section --- */
+/* #region About section */
 
 .about-section {
     background: var(--color-bg-light);
@@ -521,22 +528,37 @@ a {
 
 /* Portrait */
 
+/* Portrait */
+
 .about-portrait {
     position: relative;
     width: 100%;
     max-width: 480px;
     justify-self: end;
+    aspect-ratio: 4 / 5;
+    background: var(--color-bg);
+}
+
+.about-portrait::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    right: -15px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--color-red);
+    z-index: 0;
 }
 
 .about-portrait img {
+    position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
     object-fit: cover;
     border: 1px solid var(--border-color);
 }
-
-
 
 /* --- About portrait --- */
 
@@ -568,6 +590,8 @@ a {
     height: 100%;
     object-fit: cover;
 }
+
+/* #endregion About section */
 
 
 /* =========================================
@@ -729,3 +753,1022 @@ a {
     }
 
 }
+
+
+/* =========================================
+   7. PROJECTS PAGE
+========================================= */
+
+/* #region Page introduction */
+
+.projects-page {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 160px var(--page-gutter) 0;
+}
+
+.projects-intro {
+    max-width: 750px;
+    margin-bottom: 100px;
+}
+
+.projects-intro h1 {
+    font-size: clamp(42px, 7vw, 85px);
+    line-height: 0.95;
+    letter-spacing: -3px;
+    margin-bottom: 30px;
+}
+
+.projects-intro h1 span {
+    color: var(--color-pink);
+}
+
+.projects-description {
+    max-width: 550px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* #endregion Page introduction */
+
+/* Project categories */
+
+.project-category {
+    margin-bottom: 110px;
+}
+
+.category-heading {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.category-heading h2 {
+    font-size: clamp(30px, 5vw, 55px);
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.category-heading h2 span {
+    color: var(--color-pink);
+}
+
+
+/* #region Professional project card */
+
+.professional-project-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 45px;
+    align-items: center;
+    padding: 25px;
+    background: var(--color-bg-light);
+    border: 1px solid var(--border-color);
+    transition: border-color var(--transition-medium);
+}
+
+.professional-project-card:hover {
+    border-color: var(--color-pink);
+}
+
+.professional-project-card .project-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+}
+
+.professional-project-info {
+    padding: 15px 10px 15px 0;
+}
+
+.project-label {
+    color: var(--color-pink);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.professional-project-info h3 {
+    font-size: clamp(30px, 4vw, 48px);
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.project-role {
+    color: var(--color-text);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.project-description {
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 30px;
+}
+
+.project-tags span {
+    padding: 7px 10px;
+    border: 1px solid var(--border-color);
+    color: var(--color-muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.project-link {
+    display: inline-block;
+    color: var(--color-pink);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* #endregion Professional project card */
+
+/* Empty categories */
+
+.category-empty {
+    color: var(--color-muted);
+    font-size: 13px;
+    padding: 30px 0;
+}
+
+
+/* Academic projects */
+
+.academic-projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-md);
+}
+
+
+/* #region Responsive adjustments */
+
+@media (max-width: 800px) {
+
+    .projects-page {
+        padding-top: 130px;
+    }
+
+    .projects-intro {
+        margin-bottom: 75px;
+    }
+
+    .professional-project-card {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 18px;
+    }
+
+    .professional-project-info {
+        padding: 0 5px 10px;
+    }
+
+    .project-category {
+        margin-bottom: 80px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .projects-intro h1 {
+        letter-spacing: -2px;
+    }
+
+    .category-heading h2 {
+        letter-spacing: -1px;
+    }
+
+    .academic-projects {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* #endregion Responsive adjustments */
+
+
+/* =========================================
+   PROJECT DETAIL PAGE
+========================================= */
+
+/* #region Project hero */
+
+
+.project-hero {
+    position: relative;
+    min-height: 75vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 150px var(--page-gutter) 55px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.project-hero-main {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 60px;
+    align-items: start;
+    margin-bottom: 65px;
+}
+
+/* Hero background image */
+
+.project-hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.project-hero-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.project-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg,
+            rgba(0, 0, 0, 0.85),
+            rgba(0, 0, 0, 0.55));
+}
+
+.project-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+.project-hero h1 {
+    font-size: clamp(55px, 7vw, 95px);
+    line-height: 0.9;
+    letter-spacing: -4px;
+    margin: 15px 0 25px;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.7);
+}
+
+.project-hero h1 span {
+    color: var(--color-pink);
+}
+
+.project-hero-subtitle {
+    max-width: 500px;
+    color: var(--color-text);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* Project hero links */
+
+.project-hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+.project-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border: 1px solid var(--color-pink);
+    color: var(--color-text);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all var(--transition-medium);
+}
+
+.project-button:hover {
+    background: var(--color-pink);
+    color: var(--color-bg);
+    border-color: var(--color-pink);
+}
+
+
+/* Video placeholder */
+
+.project-hero-video {
+    width: 100%;
+}
+
+.video-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.video-placeholder span {
+    color: var(--color-text);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+
+/* Project video */
+
+.project-hero-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: none;
+    /* box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45); */
+}
+
+.project-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: none;
+}
+
+/* Red frame behind the video */
+
+.project-hero-video::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    right: -14px;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--color-red);
+    z-index: -1;
+    /* box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); */
+}
+
+/* Hero Project details */
+
+.project-hero-details {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 25px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.hero-detail span {
+    display: block;
+    color: var(--color-pink);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.hero-detail p {
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* #endregion Project hero */
+
+/* #region Main project content */
+
+.project-content {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 var(--page-gutter);
+}
+
+.project-content>section {
+    padding: 50px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* #endregion Main project content */
+
+/* #region Section headings */
+
+.project-section-heading {
+    margin-bottom: 35px;
+}
+
+.project-section-heading h2 {
+    font-size: clamp(20px, 4vw, 35px);
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.project-section-heading h2 span {
+    color: var(--color-pink);
+}
+
+/* #endregion Section headings */
+
+/* #region Project overview */
+
+.overview-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: 80px;
+}
+
+.overview-description {
+    max-width: 650px;
+}
+
+.overview-description p {
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+.overview-description .overview-intro {
+    color: var(--color-text);
+    font-size: 24px;
+    line-height: 1.5;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+/* #endregion Project overview */
+
+/* #region Project details */
+
+.project-details {
+    border-top: 1px solid var(--border-color);
+}
+
+.detail-item {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.detail-item span {
+    display: block;
+    color: var(--color-pink);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.detail-item p {
+    color: var(--color-text);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* #endregion Project details */
+
+
+/* #region Contributions and Gallery Layout */
+
+.project-intro-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 50px;
+    align-items: start;
+}
+
+.project-intro-grid .project-section-heading {
+    margin-bottom: 25px;
+}
+
+/* --- Gameplay Carousel --- */
+
+.gallery-carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.gallery-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.4s ease;
+}
+
+.gallery-track img {
+    display: block;
+    flex: 0 0 100%;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+}
+
+/* Carousel controls */
+
+.gallery-controls {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 0;
+    background: transparent;
+}
+
+/* Navigation arrows */
+
+.gallery-prev,
+.gallery-next,
+.lightbox-prev,
+.lightbox-next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+
+    background: var(--color-red);
+    border: none;
+    border-radius: 50%;
+
+    color: white;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+
+    transition: background var(--transition-medium);
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.gallery-controls button:hover,
+.lightbox-controls button:hover {
+    background: var(--color-pink);
+}
+
+/* Navigation arrow icons */
+
+.gallery-controls button svg,
+.lightbox-controls button svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Position indicators */
+
+/* Position indicators containers */
+
+.gallery-indicators,
+.lightbox-indicators {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Individual indicators */
+
+.gallery-indicator,
+.lightbox-indicator {
+    display: block;
+    flex: 0 0 auto;
+    appearance: none;
+    box-sizing: border-box;
+
+    width: 15px;
+    height: 15px;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    background: #ffffff;
+    opacity: 1;
+    cursor: pointer;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Active indicator */
+
+.gallery-indicator.active,
+.lightbox-indicator.active {
+    background: var(--color-red);
+}
+
+/* --- Fullscreen Gallery Lightbox --- */
+
+.gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.60);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.gallery-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Lightbox image viewport */
+
+.lightbox-image-viewport {
+    width: 90vw;
+    height: 85vh;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Lightbox image track */
+
+.lightbox-image-track {
+    display: flex;
+    flex: 0 0 100%;
+
+    width: 100%;
+    height: 100%;
+
+    transition: transform 0.4s ease;
+    will-change: transform;
+}
+
+/* Individual fullscreen slides */
+
+.lightbox-image-track img {
+    display: block;
+
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+
+    border: none;
+    box-shadow: none;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+    .lightbox-image-viewport {
+        width: 95vw;
+        height: 80vh;
+    }
+}
+
+/* Close button */
+
+.lightbox-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* Lightbox navigation controls */
+
+.lightbox-controls {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 0;
+    background: transparent;
+}
+
+/* Prevent background scrolling */
+
+body.lightbox-open {
+    overflow: hidden;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+    .lightbox-image {
+        max-width: 95vw;
+        max-height: 80vh;
+    }
+
+    .lightbox-close {
+        top: 15px;
+        right: 20px;
+    }
+
+    .lightbox-controls {
+        bottom: 20px;
+    }
+}
+
+/* #endregion Contributions and Gallery Layout */
+
+/* #region Case studies */
+
+.case-study-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 60px;
+    align-items: center;
+}
+
+.case-study-text h3 {
+    font-size: 24px;
+    line-height: 1.3;
+    margin-bottom: 25px;
+}
+
+.case-study-text p {
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* #endregion Case studies */
+
+/* #region Case study images */
+
+.case-study-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--color-bg-light);
+    border: 1px solid var(--border-color);
+}
+
+.case-study-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.case-study-secondary-image {
+    width: 100%;
+    margin-top: 35px;
+    aspect-ratio: 21 / 9;
+    overflow: hidden;
+    background: var(--color-bg-light);
+    border: 1px solid var(--border-color);
+}
+
+.case-study-secondary-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* #endregion Case study images */
+
+/* #region Project case studies grid */
+
+.project-case-studies {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 60px 40px;
+}
+
+.project-case-study {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.project-case-study .project-section-heading {
+    margin-bottom: 25px;
+}
+
+.project-case-study .case-study-text {
+    margin-bottom: 25px;
+}
+
+.project-case-study .case-study-images {
+    width: 100%;
+    margin-top: auto;
+}
+
+.project-case-study .case-study-images img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+}
+
+/* #endregion Project case studies grid */
+
+
+/* #region Responsive adjustments */
+
+@media (max-width: 800px) {
+
+    .project-hero {
+        min-height: 55vh;
+        padding-bottom: 60px;
+    }
+
+    .project-hero h1 {
+        letter-spacing: -4px;
+    }
+
+    .overview-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .case-study-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .case-study-text {
+        max-width: 650px;
+    }
+
+    .case-study-secondary-image {
+        aspect-ratio: 16 / 9;
+    }
+
+    .project-case-studies {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .project-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .project-hero {
+        min-height: 50vh;
+    }
+
+    .project-hero h1 {
+        font-size: 65px;
+        letter-spacing: -3px;
+    }
+
+    .project-section-heading {
+        margin-bottom: 35px;
+    }
+
+    .project-section-heading h2 {
+        letter-spacing: -2px;
+    }
+
+    .overview-description .overview-intro {
+        font-size: 20px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================
+   PROJECT HERO RESPONSIVE
+========================================= */
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+    .project-hero {
+        min-height: auto;
+        padding-top: 150px;
+        padding-bottom: 50px;
+    }
+
+    .project-hero-main {
+        gap: 35px;
+        margin-bottom: 50px;
+    }
+
+    .project-hero h1 {
+        font-size: clamp(45px, 7vw, 70px);
+    }
+
+    .project-hero-details {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 30px;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .project-hero {
+        padding-top: 140px;
+        padding-bottom: 40px;
+    }
+
+    .project-hero-main {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        margin-bottom: 40px;
+    }
+
+    .project-hero h1 {
+        font-size: 65px;
+        letter-spacing: -3px;
+    }
+
+    .project-hero-subtitle {
+        font-size: 14px;
+    }
+
+    .project-hero-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 15px;
+    }
+
+    .hero-detail p {
+        font-size: 13px;
+    }
+
+    .lightbox-image {
+        max-width: 95vw;
+        max-height: 80vh;
+    }
+
+    .lightbox-close {
+        top: 15px;
+        right: 20px;
+    }
+
+    .lightbox-controls {
+        bottom: 20px;
+    }
+
+    .lightbox-image-viewport {
+    width: 95vw;
+    height: 80vh;
+}
+
+}
+
+
+/* #endregion Responsive adjustments */
